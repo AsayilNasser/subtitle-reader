@@ -60,11 +60,9 @@
 </head>
 <body class="min-h-screen">
 
-    <!-- الصفحة الرئيسية -->
     <div id="main-view" class="p-4 md:p-6 transition-opacity duration-300">
         <div class="max-w-6xl mx-auto space-y-6">
             
-            <!-- الهيدر -->
             <header class="flex justify-between items-center border-b border-gray-800 pb-4">
                 <div class="flex items-center gap-4">
                     <h1 class="text-2xl font-bold text-gray-100 flex items-center gap-2">
@@ -78,16 +76,13 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 
-                <!-- المنطقة اليمنى: الفيديو والتحكم -->
                 <div class="lg:col-span-2 space-y-4">
                     
-                    <!-- أزرار الوضع -->
                     <div class="bg-gray-900 rounded-lg p-1 flex gap-2 border border-gray-800">
                         <button id="mode-manual" onclick="setMode('manual')" class="flex-1 py-2 text-sm rounded font-medium transition-colors bg-gray-800 text-white shadow ring-1 ring-gray-700">رفع ملف SRT</button>
                         <button id="mode-auto" onclick="setMode('auto')" class="flex-1 py-2 text-sm rounded font-medium transition-colors text-gray-400 hover:text-white hover:bg-gray-800">التحليل الذكي 🚀</button>
                     </div>
 
-                    <!-- منطقة رفع الفيديو -->
                     <div class="bg-gray-900 border-2 border-dashed border-gray-700 rounded-xl h-32 relative group hover:border-blue-500 transition-colors flex flex-col items-center justify-center text-center">
                         <input type="file" id="video-input" accept="video/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" aria-label="رفع ملف الفيديو">
                         <div id="upload-placeholder" class="pointer-events-none space-y-2">
@@ -97,20 +92,16 @@
                         <p id="video-name" class="text-blue-400 font-bold text-sm hidden z-20 pointer-events-none px-4 truncate w-full"></p>
                     </div>
 
-                    <!-- أدوات التحكم المتغيرة -->
                     <div id="control-area" class="space-y-3 min-h-[60px]">
-                        <!-- الوضع اليدوي -->
                         <div id="section-manual" class="flex gap-2 items-center bg-gray-900 p-3 rounded-lg border border-gray-800">
                             <span class="text-sm text-gray-400 shrink-0">ملف الترجمة:</span>
                             <input type="file" id="srt-input" accept=".srt" class="text-sm text-gray-300 w-full file:mr-4 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:bg-gray-700 file:text-white hover:file:bg-gray-600">
                         </div>
 
-                        <!-- الوضع التلقائي -->
                         <button id="btn-analyze" onclick="startAnalysis()" class="hidden w-full btn-primary py-3 rounded-lg font-bold shadow-lg items-center justify-center gap-2">
                             <span>🚀 بدء التحليل الذكي</span>
                         </button>
                         
-                        <!-- شريط التقدم -->
                         <div id="progress-wrap" class="hidden space-y-2 bg-gray-900 p-3 rounded-lg border border-gray-800">
                             <div class="flex justify-between text-xs text-gray-400 font-mono">
                                 <span id="progress-status">جاري المعالجة...</span>
@@ -122,34 +113,28 @@
                         </div>
                     </div>
 
-                    <!-- مشغل الفيديو -->
                     <div class="relative bg-black rounded-xl overflow-hidden shadow-2xl aspect-video ring-1 ring-gray-800 group">
                         <video id="main-video" class="w-full h-full" controls crossorigin="anonymous"></video>
                     </div>
                     
-                    <!-- المنطقة الحية لقارئ الشاشة للترجمة (إدارة التداخل) -->
                     <div id="aria-region" class="sr-only-live" aria-live="assertive"></div>
                 </div>
 
-                <!-- المنطقة اليسرى: المحادثة والإعدادات -->
                 <div class="bg-gray-900 border border-gray-800 rounded-xl flex flex-col h-[600px] lg:h-auto overflow-hidden shadow-lg">
-                    <!-- التبويبات -->
                     <div class="flex border-b border-gray-800 bg-gray-900">
                         <button onclick="setTab('chat')" id="tab-chat" class="flex-1 py-3 text-sm font-medium tab-active transition-all flex justify-center items-center gap-2">
                             <span>💬</span> المحادثة
                         </button>
                         <button onclick="setTab('tools')" id="tab-tools" class="flex-1 py-3 text-sm font-medium tab-inactive transition-all flex justify-center items-center gap-2">
-                            <span>✨</span> أدوات ذكية
+                            <span>✨</span> أدوات
                         </button>
                         <button onclick="setTab('settings')" id="tab-settings" class="flex-1 py-3 text-sm font-medium tab-inactive transition-all flex justify-center items-center gap-2">
-                            <span>⚙️</span> الصوت
+                            <span>⚙️</span> الإعدادات
                         </button>
                     </div>
 
-                    <!-- المحتوى -->
                     <div class="flex-1 relative bg-gray-950">
                         
-                        <!-- 1. المحادثة -->
                         <div id="view-chat" class="absolute inset-0 flex flex-col p-4">
                             <div id="chat-messages" class="flex-1 overflow-y-auto space-y-4 mb-3 p-1">
                                 <div class="bg-gray-800 p-3 rounded-lg text-sm text-gray-300 self-start border border-gray-700 max-w-[90%]">
@@ -157,7 +142,6 @@
                                 </div>
                             </div>
                             
-                            <!-- منطقة مخفية لقراءة الردود تلقائياً -->
                             <div id="chat-announcer" class="sr-only-live" aria-live="polite"></div>
 
                             <div class="flex gap-2 mt-auto">
@@ -168,12 +152,10 @@
                             </div>
                         </div>
 
-                        <!-- 2. الأدوات الذكية (الجديد) -->
                         <div id="view-tools" class="absolute inset-0 flex flex-col p-4 hidden overflow-y-auto space-y-4">
                             
                             <div class="text-xs text-center text-gray-500 mb-2">تتطلب هذه الأدوات تحليل الفيديو أولاً</div>
 
-                            <!-- أداة التلخيص -->
                             <div class="bg-gray-800/50 rounded-xl border border-gray-700 overflow-hidden">
                                 <div class="p-4 border-b border-gray-700 flex justify-between items-center">
                                     <h3 class="font-bold text-gray-200 text-sm flex items-center gap-2">📝 ملخص الفيديو</h3>
@@ -185,14 +167,12 @@
                                     اضغط على زر التلخيص لاستخراج أهم النقاط من الفيديو.
                                 </div>
                                 <div id="summary-actions" class="px-4 pb-4 hidden">
-                                    <!-- Updated click handler to pass 'this' -->
                                     <button onclick="playGeminiTTS(document.getElementById('summary-content').innerText, this)" class="text-xs w-full bg-purple-600 hover:bg-purple-500 text-white py-2 rounded flex items-center justify-center gap-2 transition-colors">
                                         🔊 قراءة الملخص (صوت طبيعي)
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- أداة الاختبار -->
                             <div class="bg-gray-800/50 rounded-xl border border-gray-700 overflow-hidden">
                                 <div class="p-4 border-b border-gray-700 flex justify-between items-center">
                                     <h3 class="font-bold text-gray-200 text-sm flex items-center gap-2">🧠 اختبار سريع</h3>
@@ -207,10 +187,19 @@
 
                         </div>
 
-                        <!-- 3. إعدادات الصوت -->
                         <div id="view-settings" class="absolute inset-0 flex flex-col p-6 hidden space-y-6 overflow-y-auto">
                             
-                            <!-- زر التفعيل الرئيسي -->
+                            <div class="bg-blue-900/10 p-4 rounded-xl border border-blue-500/30 space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">🔑</span>
+                                    <label class="text-sm font-bold text-blue-100 block">مفتاح Gemini API (مطلوب)</label>
+                                </div>
+                                <input type="password" id="api-key-input" placeholder="ألصق المفتاح هنا (AI Studio Key)..." class="w-full bg-gray-900 border border-blue-500/30 rounded-lg px-4 py-3 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all text-white font-mono tracking-wider">
+                                <p class="text-[11px] text-blue-300/70">
+                                    هذا المفتاح ضروري لعمل التحليل الذكي، التلخيص، والمحادثة. يتم حفظه في متصفحك فقط.
+                                </p>
+                            </div>
+
                             <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-700/50 space-y-4">
                                 <div class="flex items-center justify-between">
                                     <div>
@@ -222,15 +211,8 @@
                                         <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                                     </label>
                                 </div>
-                                
-                                <div class="bg-blue-900/20 p-2 rounded border border-blue-500/20">
-                                    <p class="text-[11px] text-blue-200 leading-tight">
-                                        💡 <strong>ملاحظة هامة:</strong> عند تفعيل هذا الخيار، سيتم تعطيل القراءة التلقائية لقارئ الشاشة الأساسي في قسم الترجمة فقط لمنع تكرار الصوت.
-                                    </p>
-                                </div>
                             </div>
 
-                            <!-- خيارات الصوت -->
                             <div class="space-y-4 opacity-50 pointer-events-none transition-opacity duration-300" id="voice-controls">
                                 <div class="space-y-2">
                                     <label class="text-xs text-gray-400 font-medium">اختر الصوت (المثبت على جهازك)</label>
@@ -262,7 +244,6 @@
                 </div>
             </div>
 
-            <!-- الفوتر (زر حول الموقع) -->
             <footer class="flex justify-center pt-6 border-t border-gray-800/50 mt-4">
                 <button onclick="toggleAboutPage(true)" class="text-sm bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white px-6 py-2.5 rounded-full border border-gray-700 transition-all flex items-center gap-2 shadow-lg">
                     <span>ℹ️</span> حول الموقع
@@ -272,11 +253,8 @@
         </div>
     </div>
 
-    <!-- صفحة حول الموقع (تغطي الشاشة بالكامل) -->
     <div id="about-page" class="hidden fixed inset-0 z-50 bg-gray-900 overflow-y-auto">
         <div class="max-w-4xl mx-auto p-6 md:p-12 h-full flex flex-col">
-            
-            <!-- زر الإغلاق (في الأعلى فقط) -->
             <div class="flex justify-between items-center mb-8 pb-4 border-b border-gray-800">
                 <h2 class="text-2xl font-bold text-white flex items-center gap-3">
                     <span>🚀</span> حول المشغل الذكي
@@ -289,31 +267,17 @@
             <div class="space-y-8 text-gray-300 leading-relaxed max-w-2xl">
                 <div>
                     <h3 class="text-xl font-bold text-blue-400 mb-3">عن المنصة</h3>
-                    <p>
-                        منصة متقدمة تعتمد على الذكاء الاصطناعي لتحليل الفيديو بصرياً وإنشاء وصف دقيق للمشاهد، مما يساعد المكفوفين وضعاف البصر على فهم المحتوى المرئي دون الحاجة للصوت.
-                    </p>
+                    <p>منصة متقدمة تعتمد على الذكاء الاصطناعي لتحليل الفيديو بصرياً وإنشاء وصف دقيق للمشاهد، مما يساعد المكفوفين وضعاف البصر على فهم المحتوى المرئي.</p>
                 </div>
-
                 <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-700/50">
-                    <h3 class="text-lg font-bold text-green-400 mb-3">✨ مميزات النظام</h3>
-                    <ul class="list-disc list-inside space-y-2 text-sm text-gray-300">
-                        <li>يتميز الموقع بخاصية رفع فيديو وملف جاهز (SRT) في جهاز المستخدم.</li>
-                        <li>يقوم الموقع تلقائياً باستخدام قارئ الشاشة المدمج أو قارئ الشاشة في جهاز المستخدم لضمان أفضل تجربة.</li>
-                        <li><strong>جديد:</strong> تلخيص ذكي للفيديو وإنشاء اختبارات تفاعلية باستخدام Gemini API ✨.</li>
-                        <li><strong>جديد:</strong> قراءة الملخصات بصوت طبيعي للغاية (Text-to-Speech) من Gemini ✨.</li>
-                        <li>محادثة ذكية للإجابة عن تفاصيل الفيديو بصرياً.</li>
-                    </ul>
+                    <h3 class="text-lg font-bold text-green-400 mb-3">✨ هام جداً</h3>
+                    <p class="text-sm mb-2">للاستفادة من ميزات الذكاء الاصطناعي، يجب عليك الحصول على مفتاح (API Key) مجاني من Google AI Studio وإدخاله في إعدادات الموقع.</p>
                 </div>
-
                 <div class="pt-6 border-t border-gray-800">
                     <p class="text-sm text-gray-500 mb-4">تم التطوير والمساهمة في هذا المشروع بواسطة:</p>
                     <div class="flex flex-col gap-4">
-                        <div class="flex items-center gap-3 text-indigo-300 font-medium bg-gray-800/30 p-3 rounded-lg border border-gray-700/30 w-fit">
-                            الأستاذ فتحي ناصر الدوسري
-                        </div>
-                        <div class="flex items-center gap-3 text-purple-300 font-medium bg-gray-800/30 p-3 rounded-lg border border-gray-700/30 w-fit">
-                            الأستاذة أصايل ناصر المري
-                        </div>
+                        <div class="flex items-center gap-3 text-indigo-300 font-medium bg-gray-800/30 p-3 rounded-lg border border-gray-700/30 w-fit">الأستاذ فتحي ناصر الدوسري</div>
+                        <div class="flex items-center gap-3 text-purple-300 font-medium bg-gray-800/30 p-3 rounded-lg border border-gray-700/30 w-fit">الأستاذة أصايل ناصر المري</div>
                     </div>
                 </div>
             </div>
@@ -321,7 +285,6 @@
     </div>
 
     <script>
-        const apiKey = "";
         const state = {
             mode: 'manual',
             file: null,
@@ -354,13 +317,39 @@
             ttsSwitch: document.getElementById('tts-switch'),
             voiceControls: document.getElementById('voice-controls'),
             rateSelect: document.getElementById('rate-select'),
-            // New UI Elements
             btnSummary: document.getElementById('btn-summary'),
             summaryContent: document.getElementById('summary-content'),
             summaryActions: document.getElementById('summary-actions'),
             btnQuiz: document.getElementById('btn-quiz'),
-            quizContainer: document.getElementById('quiz-container')
+            quizContainer: document.getElementById('quiz-container'),
+            apiKeyInput: document.getElementById('api-key-input') // New Input
         };
+
+        // --- إدارة API Key ---
+        
+        // تحميل المفتاح المحفوظ عند البدء
+        const savedKey = localStorage.getItem('gemini_api_key');
+        if (savedKey) ui.apiKeyInput.value = savedKey;
+
+        // حفظ المفتاح عند الكتابة
+        ui.apiKeyInput.addEventListener('input', (e) => {
+            localStorage.setItem('gemini_api_key', e.target.value.trim());
+        });
+
+        // دالة جلب المفتاح مع التحقق
+        function getApiKey() {
+            const key = ui.apiKeyInput.value.trim();
+            if (!key) {
+                alert("⚠️ يرجى إدخال مفتاح Google Gemini API في تبويب الإعدادات أولاً لاستخدام هذه الميزة.");
+                setTab('settings');
+                ui.apiKeyInput.focus();
+                // وميض الحقل للفت الانتباه
+                ui.apiKeyInput.classList.add('ring-2', 'ring-red-500');
+                setTimeout(() => ui.apiKeyInput.classList.remove('ring-2', 'ring-red-500'), 1000);
+                return null;
+            }
+            return key;
+        }
 
         // --- إدارة صفحة حول الموقع ---
         function toggleAboutPage(show) {
@@ -451,17 +440,17 @@
             window.speechSynthesis.speak(utterance);
         }
 
-        // --- NEW: Gemini TTS for High Quality Reading (Fixed for Autoplay Policy) ---
+        // --- Gemini TTS for High Quality Reading ---
         async function playGeminiTTS(textToRead, btnElement) {
+            const apiKey = getApiKey();
+            if (!apiKey) return;
             if (!textToRead) return;
             
-            // Safer way to handle button state than relying on implicit event
             const btn = btnElement || (window.event && window.event.target) || null;
             let originalText = "";
             
             if (btn) {
                 if (btn.tagName !== 'BUTTON' && btn.closest('button')) {
-                    // handle clicks on icons inside button
                     return playGeminiTTS(textToRead, btn.closest('button'));
                 }
                 originalText = btn.innerHTML;
@@ -506,18 +495,16 @@
                         }
                     };
                     
-                    // Handle play promise to catch NotAllowedError (Autoplay Policy)
                     try {
                         await audio.play();
                     } catch (playError) {
-                        console.warn("Autoplay blocked, waiting for user interaction:", playError);
+                        console.warn("Autoplay blocked:", playError);
                         if (btn) {
                             btn.innerHTML = "🔊 اضغط للتشغيل";
                             btn.disabled = false;
-                            // Re-bind click to simple play
                             btn.onclick = () => {
                                 audio.play();
-                                btn.onclick = null; // Prevent loops, though logic resets on reload
+                                btn.onclick = null;
                             };
                         }
                     }
@@ -527,11 +514,11 @@
 
             } catch (error) {
                 console.error("TTS Error:", error);
-                // alert("حدث خطأ في خدمة الصوت: " + error.message);
                 if (btn) {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
                 }
+                alert("تأكد من صحة مفتاح API.");
             }
         }
 
@@ -550,13 +537,11 @@
         }
 
         function setTab(tab) {
-            // Reset all tabs
             ['chat', 'tools', 'settings'].forEach(t => {
                 document.getElementById(`tab-${t}`).className = 'flex-1 py-3 text-sm font-medium tab-inactive transition-all flex justify-center items-center gap-2';
                 document.getElementById(`view-${t}`).style.display = 'none';
             });
 
-            // Activate current tab
             document.getElementById(`tab-${tab}`).className = 'flex-1 py-3 text-sm font-medium tab-active transition-all flex justify-center items-center gap-2';
             document.getElementById(`view-${tab}`).style.display = 'flex';
         }
@@ -584,6 +569,9 @@
         });
 
         async function startAnalysis() {
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
             if (!state.file) {
                 alert("يرجى رفع فيديو أولاً");
                 return;
@@ -594,13 +582,14 @@
 
             try {
                 const frames = await extractFrames(state.file);
-                updateProgress(40, "تحليل ذكي...");
-                const srt = await generateDescription(frames);
+                updateProgress(40, "تحليل ذكي (قد يستغرق وقتاً)...");
+                const srt = await generateDescription(frames, apiKey);
                 updateProgress(100, "اكتمل!");
                 loadSubtitles(srt);
             } catch (err) {
                 console.error(err);
-                setStatus("فشل التحليل", "text-red-400");
+                setStatus("فشل التحليل - تأكد من المفتاح", "text-red-400");
+                alert("حدث خطأ أثناء التحليل. تأكد أن مفتاح API صحيح ولديه صلاحية.");
             } finally {
                 ui.analyzeBtn.disabled = false;
                 setTimeout(() => ui.progressWrap.classList.add('hidden'), 2000);
@@ -618,7 +607,7 @@
                 const frames = [];
                 const canvas = document.createElement('canvas');
                 const ctx = canvas.getContext('2d');
-                const count = 12;
+                const count = 12; // Number of frames
                 const interval = video.duration / count;
                 const targetWidth = 480;
                 canvas.width = targetWidth;
@@ -644,7 +633,7 @@
             });
         }
 
-        async function generateDescription(frames) {
+        async function generateDescription(frames, apiKey) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
             const promptText = `
                 أوصف لي الفيديو بشكل دقيق جدا الأشياء المرئية فقط ولا تعتمد على الصوت.
@@ -689,12 +678,10 @@
 
             track.addEventListener('load', function() {
                 this.track.mode = 'showing';
-                
                 this.track.addEventListener('cuechange', function() {
                     const activeCues = this.activeCues;
                     if (activeCues && activeCues.length > 0) {
                         const txt = activeCues[0].text;
-
                         if (state.ttsEnabled) {
                             speak(txt);
                             ui.ariaRegion.textContent = ""; 
@@ -707,17 +694,18 @@
 
             ui.chatInput.disabled = false;
             ui.chatSend.disabled = false;
-            // Enable Smart Tools
             ui.btnSummary.disabled = false;
             ui.btnQuiz.disabled = false;
-            
             setStatus("تم تحميل الوصف", "text-green-400");
         }
 
         // --- NEW: Smart Tools Logic (Summary & Quiz) ---
 
         async function generateSummary() {
+            const apiKey = getApiKey();
+            if (!apiKey) return;
             if (!state.srt) return;
+
             const btn = ui.btnSummary;
             btn.innerHTML = `<div class="loader"></div> جاري المعالجة...`;
             btn.disabled = true;
@@ -742,7 +730,7 @@
                 ui.summaryActions.classList.remove('hidden');
 
             } catch (e) {
-                ui.summaryContent.textContent = "حدث خطأ أثناء التلخيص.";
+                ui.summaryContent.textContent = "حدث خطأ. تأكد من مفتاح API.";
             } finally {
                 btn.innerHTML = `✨ تلخيص`;
                 btn.disabled = false;
@@ -750,7 +738,10 @@
         }
 
         async function generateQuiz() {
+            const apiKey = getApiKey();
+            if (!apiKey) return;
             if (!state.srt) return;
+
             const btn = ui.btnQuiz;
             btn.innerHTML = `<div class="loader"></div> جاري الإنشاء...`;
             btn.disabled = true;
@@ -779,12 +770,11 @@
                 });
                 const data = await res.json();
                 const quizData = JSON.parse(data.candidates[0].content.parts[0].text);
-                
                 renderQuiz(quizData);
 
             } catch (e) {
                 console.error(e);
-                ui.quizContainer.innerHTML = `<p class="text-red-400 text-sm">تعذر إنشاء الاختبار.</p>`;
+                ui.quizContainer.innerHTML = `<p class="text-red-400 text-sm">تعذر إنشاء الاختبار. تأكد من مفتاح API.</p>`;
             } finally {
                 btn.innerHTML = `✨ إنشاء`;
                 btn.disabled = false;
@@ -810,19 +800,16 @@
                     btn.className = "quiz-option p-2 rounded border border-gray-600 text-sm text-gray-300";
                     btn.textContent = opt;
                     btn.onclick = () => {
-                        // Reset siblings
                         Array.from(optsDiv.children).forEach(c => {
                             c.className = "quiz-option p-2 rounded border border-gray-600 text-sm text-gray-300 opacity-50 pointer-events-none";
                         });
                         
-                        // Check answer
                         if (optIndex === q.correctIndex) {
                             btn.className = "quiz-option p-2 rounded border border-green-500 bg-green-900/20 text-green-200 font-bold correct";
                             btn.innerHTML += " ✅";
                         } else {
                             btn.className = "quiz-option p-2 rounded border border-red-500 bg-red-900/20 text-red-200 wrong";
                             btn.innerHTML += " ❌";
-                            // Highlight correct
                             optsDiv.children[q.correctIndex].className = "quiz-option p-2 rounded border border-green-500 bg-green-900/20 text-green-200 font-bold correct";
                         }
                     };
@@ -836,6 +823,9 @@
         // --- 4. المحادثة ---
 
         async function sendMessage() {
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
             const q = ui.chatInput.value.trim();
             if (!q) return;
 
@@ -862,7 +852,7 @@
                 ui.chatAnnouncer.textContent = "رد الذكاء الاصطناعي: " + replyText;
 
             } catch (err) {
-                appendMsg("خطأ في الاتصال.", 'bot');
+                appendMsg("خطأ في الاتصال أو مفتاح API.", 'bot');
             } finally {
                 ui.chatInput.disabled = false;
                 ui.chatInput.focus();
@@ -880,20 +870,15 @@
             div.innerHTML = `<div class="prose prose-invert prose-sm">${html}</div>`;
 
             if (isBot && rawText) {
-                // Actions container
                 const actionsDiv = document.createElement('div');
                 actionsDiv.className = "absolute top-2 left-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity";
 
-                // TTS Button
                 const ttsBtn = document.createElement('button');
                 ttsBtn.className = "p-1.5 bg-gray-700 hover:bg-gray-600 rounded text-gray-400 hover:text-white";
                 ttsBtn.title = "قراءة الرد";
                 ttsBtn.innerHTML = "🔊";
-                
-                // --- Fixed: Pass the button element explicitly ---
                 ttsBtn.onclick = () => playGeminiTTS(rawText, ttsBtn);
 
-                // Copy Button
                 const copyBtn = document.createElement('button');
                 copyBtn.className = "p-1.5 bg-gray-700 hover:bg-gray-600 rounded text-gray-400 hover:text-white";
                 copyBtn.title = "نسخ الرد";
@@ -936,7 +921,6 @@
             ui.chatBox.innerHTML = '<div class="bg-gray-800 p-3 rounded-lg text-sm text-gray-300 self-start border border-gray-700 max-w-[90%]">أهلاً بك. بعد تحليل الفيديو، يمكنك سؤالي عن أي تفاصيل.</div>';
             ui.chatInput.disabled = true;
             ui.chatSend.disabled = true;
-            // Disable Smart Tools
             ui.btnSummary.disabled = true;
             ui.btnQuiz.disabled = true;
             ui.summaryContent.innerHTML = 'اضغط على زر التلخيص لاستخراج أهم النقاط من الفيديو.';
